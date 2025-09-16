@@ -19,3 +19,39 @@ The configuration ensures that ticket SLAs are calculated only within business w
 > * Remove Holiday.
 > * View Holiday list (grid or calendar).
 * Holidays override working days/hours for SLA calculations.
+
+# Categories & Subcategories
+
+Categories and Subcategories define how tickets are classified and routed to the correct team or agent.
+They form the foundation of ticket routing, prioritization, and SLA management.
+
+```mermaid
+flowchart TD;
+    A[Category] --> B[Subcategory]
+    B --> C[Priority]
+    C --> D[SLA]
+```
+## Categories
+**Hierarchy Position:** Top-level domain of support.
+* Represent broad domains of support (e.g., IT, HR, Finance).
+* Categories should have Active and In Active Status .
+* Categories can be made Active Only if it has at least one Sub Category , Priority levels and SLA . Until then Category will be in Drat Status
+
+## Subcategories
+**Hierarchy Position:** Belongs to a Category.
+* Represent specific issue types under a category (e.g., IT → Laptop, IT → Salesforce).
+* Each subcategory has priority levels (P1, P2, P3).
+* Each priority level links to an SLA configuration.
+
+## Priority
+**Hierarchy Position:** Belongs to a Subcategory.
+* Priority is used to determine severity and resolution urgency.
+> * Example: IT → Laptop → P1,P2,P3.
+
+## SLA
+**Hierarchy Position:** Belongs to a Priority Level under a Subcategory.
+* The agreed response and resolution timeframe for each Priority level
+* Response Time (e.g., respond within 2 hours).
+* Resolution Time (e.g., resolve within 8 hours).
+
+
