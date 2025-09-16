@@ -54,4 +54,80 @@ flowchart TD;
 * Response Time (e.g., respond within 2 hours).
 * Resolution Time (e.g., resolve within 8 hours).
 
+# Module: Ticket Statuses
+
+## Purpose  
+Ticket statuses represent the **state of progress** for each ticket. They define ownership, next actions, and escalation visibility.  
+
+⚠️ **Important Rule**: SLA countdown continues in *all statuses* — it never pauses.  
+
+---
+
+# Available Statuses  
+
+## 1. Open  
+- **Definition**: Initial state before the first agent response.  
+- **Rules**:  
+  - Set automatically when a ticket is created.  
+  - SLA response and resolution timers are running.  
+
+
+## 2. Closed  
+- **Definition**: Ticket has been completed and marked as closed by agent or system.  
+- **Rules**:  
+  - Can be reopened (→ Reopened).  
+  - If ticket stays **Closed for 48 hours**, system auto-transitions it to **Resolved**.  
+
+
+## 3. Resolved  
+- **Definition**: Ticket is finalized and archived — no further changes allowed.  
+- **Rules**:  
+  - Automatically reached after **48 hours in Closed status**.  
+  - **Cannot** be reopened.  
+
+
+## 4. Waiting on User Response  
+- **Definition**: Ticket is waiting for user input.  
+- **Rules**:  
+  - Triggered when **Agent adds a comment** requiring user reply.  
+  - SLA countdown continues.  
+
+
+## 5. Waiting for Agent Response  
+- **Definition**: Ticket is waiting for agent action after user responds.  
+- **Rules**:  
+  - Triggered when **User adds a comment**.  
+  - SLA countdown continues.  
+
+
+## 6. Reopened  
+- **Definition**: A previously Closed ticket is reactivated by the user.  
+- **Rules**:  
+  - Allowed only for **Closed** tickets (not Resolved).  
+  - SLA countdown continues (based on the original SLA).  
+
+## State Diagram (Mermaid)
+
+```mermaid
+stateDiagram-v2
+    [*] --> Open
+    Open --> Closed: Agent Closes Ticket
+    Closed --> Resolved: Auto after 48 hrs
+    Closed --> Reopened: User Reopens
+    Reopened --> Closed: Agent Closes Again
+
+    Open --> WaitingOnUser: Agent Comment
+    WaitingOnUser --> WaitingOnAgent: User Comment
+    WaitingOnAgent --> WaitingOnUser: Agent Comment
+
+    note right of Closed
+        Can be reopened within 48 hrs
+        Becomes Resolved after 48 hrs
+    end note
+
+    note right of Resolved
+        Final state, cannot be reopened
+    end note
+
+
 
