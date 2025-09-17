@@ -127,6 +127,7 @@ stateDiagram-v2
     note right of Resolved
         Final state, cannot be reopened
     end note
+```
 
 # Labels
 
