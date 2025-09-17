@@ -62,50 +62,50 @@ Ticket statuses represent the **state of progress** for each ticket. They define
 
 ---
 
-# Available Statuses  
+## Available Statuses  
 
-## 1. Open  
+### 1. Open  
 - **Definition**: Initial state before the first agent response.  
 - **Rules**:  
   - Set automatically when a ticket is created.  
   - SLA response and resolution timers are running.  
 
 
-## 2. Closed  
+### 2. Closed  
 - **Definition**: Ticket has been completed and marked as closed by agent or system.  
 - **Rules**:  
   - Can be reopened (→ Reopened).  
   - If ticket stays **Closed for 48 hours**, system auto-transitions it to **Resolved**.  
 
 
-## 3. Resolved  
+### 3. Resolved  
 - **Definition**: Ticket is finalized and archived — no further changes allowed.  
 - **Rules**:  
   - Automatically reached after **48 hours in Closed status**.  
   - **Cannot** be reopened.  
 
 
-## 4. Waiting on User Response  
+### 4. Waiting on User Response  
 - **Definition**: Ticket is waiting for user input.  
 - **Rules**:  
   - Triggered when **Agent adds a comment** requiring user reply.  
   - SLA countdown continues.  
 
 
-## 5. Waiting for Agent Response  
+### 5. Waiting for Agent Response  
 - **Definition**: Ticket is waiting for agent action after user responds.  
 - **Rules**:  
   - Triggered when **User adds a comment**.  
   - SLA countdown continues.  
 
 
-## 6. Reopened  
+### 6. Reopened  
 - **Definition**: A previously Closed ticket is reactivated by the user.  
 - **Rules**:  
   - Allowed only for **Closed** tickets (not Resolved).  
   - SLA countdown continues (based on the original SLA).  
 
-## State Diagram (Mermaid)
+### State Diagram (Mermaid)
 
 ```mermaid
 stateDiagram-v2
