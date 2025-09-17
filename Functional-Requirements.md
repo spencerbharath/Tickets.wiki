@@ -129,5 +129,54 @@ stateDiagram-v2
         Final state, cannot be reopened
     end note
 
+# Labels
 
+Labels provide a lightweight classification system for tickets and knowledge base articles. They allow agents and admins to group, filter, and search tickets & KB more effectively.
+
+* Admin (or authorized users) can create a Label.
+* Each label must have:
+> * Name
+> * Color
+
+# Knowledge Base (KB)
+
+The Knowledge Base (KB) provides self-service support for users and agents. Articles help reduce ticket volume by providing pre-written solutions and assist AI in suggesting relevant content during ticket creation.
+
+The system must support Markdown (MD) format for easy authoring and formatting of articles.
+
+## 1. Article Format
+
+Content stored and rendered in Markdown (.md).
+
+Supports headings, code blocks, links, images, and lists.
+
+## 2. Article Status
+
+Draft → Work in progress, not visible to agents or users.
+
+Active → Published and visible based on access scope.
+
+Inactive → Retired article, hidden from use but retained for reference/audit.
+
+## 3. Access Scope (Visibility)
+
+When an article is set to Active, it must specify the visibility:
+
+Internal → Visible only to agents.
+
+External → Visible only to end-users.
+
+Internal & External → Visible to both agents and end-users.
+
+## 4. Mapping to Subcategories
+
+Each article can be linked to one or more Subcategories.
+
+Ensures that during ticket creation, AI can suggest relevant KB articles based on ticket subcategory.
+
+## 5. Label Support
+
+Each KB article can have multiple Labels (e.g., Urgent, Policy, How-To).
+
+Labels improve search and filtering.
 
