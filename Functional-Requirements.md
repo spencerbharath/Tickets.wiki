@@ -54,9 +54,8 @@ flowchart TD;
 * Response Time (e.g., respond within 2 hours).
 * Resolution Time (e.g., resolve within 8 hours).
 
-# Module: Ticket Statuses
+# Ticket Statuses
 
-## Purpose  
 Ticket statuses represent the **state of progress** for each ticket. They define ownership, next actions, and escalation visibility.  
 
 ⚠️ **Important Rule**: SLA countdown continues in *all statuses* — it never pauses.  
